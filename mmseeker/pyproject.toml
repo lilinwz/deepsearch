@@ -1,0 +1,19 @@
+[build-system]
+requires = ["setuptools>=61", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[tool.ruff]
+target-version = "py310"
+line-length = 79
+
+[tool.ruff.lint]
+select = ["E4", "E7", "E9", "F", "I", "W"]
+
+[tool.ruff.lint.per-file-ignores]
+# Direct execution needs the project root before importing the data package.
+"data/run.py" = ["E402"]
+# Preserve the paper's prompt strings, including their whitespace.
+"mmseeker/prompts.py" = ["W291"]
+
+[tool.ruff.lint.isort]
+known-first-party = ["mmseeker", "data"]
