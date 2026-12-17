@@ -24,10 +24,16 @@ This subproject includes:
 
 ## Installation
 
-From the repository root, run `cd deepsearch/examples/mmseeker`.
-Keep the full checkout: both example scripts import the same algorithm as
-the DeepSearch SDK. This standalone path does not require AgentCore or the SDK
-dependencies. Use a separate environment for the SDK instructions below.
+Standalone inference and data generation do not require installing openJiuwen
+AgentCore or the DeepSearch SDK. A full checkout works, or keep just these
+two directories in their original relative locations:
+
+- `deepsearch/examples/mmseeker/` (this example, including the data scripts)
+- `deepsearch/openjiuwen_deepsearch/algorithm/mmseeker/` (shared algorithm)
+
+From the repository root, run `cd deepsearch/examples/mmseeker`. Copying only
+the example directory will leave the algorithm missing. Use a separate
+environment for the optional SDK instructions below.
 
 - Linux
 - Python 3.10 or newer (Python 3.11 recommended)
@@ -157,4 +163,4 @@ This subproject uses the repository's [Apache License 2.0](../../LICENSE).
 
 ## Contact
 
-For questions or feedback, please contact Zhao Wang at `wangzhao123@ruc.edu.cn`.
+For questions or feedback, please contact us at `wangzhao123@ruc.edu.cn`.
