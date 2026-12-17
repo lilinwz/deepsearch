@@ -2,12 +2,11 @@
 
 ## Scope and repository placement
 
-MMSeeker is an independently installable paper implementation under
-`openJiuwen/deepsearch/mmseeker/`, alongside the existing DeepSearch and
-CodeSearch projects. It retains its own configuration, dependencies, inference
-loop, and query-generation pipeline. It does not register an AgentFactory mode
-or modify the sibling projects. Install it in a separate virtual environment to
-avoid conflicts between independently pinned dependencies.
+The [paper example](../README.md) and DeepSearch mode `mmseeker` share
+[one algorithm](../../../openjiuwen_deepsearch/algorithm/mmseeker/).
+Paths beginning with `mmseeker/` below refer to that algorithm. The CLI
+loads the example's `.env`; SDK callers set environment variables before
+import. Use separate environments for pinned paper and SDK dependencies.
 
 The port adds private cache creation, optional trajectory export, and an
 input/output identity check for query generation. Prompt strings,
@@ -106,9 +105,4 @@ claim that every community security requirement has been certified.
 - [Community contribution guide](https://gitcode.com/openJiuwen/community/blob/main/CONTRIBUTING_zh.md).
 - [Security design guide](https://gitcode.com/openJiuwen/community/blob/main/contribute/style-guide/openJiuwen-security-design-guide.md).
 - [PEP 8](https://pep8.org/): Python naming, indentation, imports, and layout.
-- [Subproject license](../LICENSE): Apache License 2.0.
-
-Run `ruff check .` and `ruff format --check .` in this directory. Long prompt
-strings are preserved, and the import-path bootstrap in `data/run.py` has an
-explicit E402 exception so direct script execution continues to work. The W291
-exception in `mmseeker/prompts.py` preserves whitespace in the paper prompt.
+- [Subproject license](../../../LICENSE): Apache License 2.0.

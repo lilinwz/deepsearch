@@ -9,8 +9,7 @@ import sys
 from pathlib import Path
 
 ROOT_DIR = Path(__file__).resolve().parents[1]
-if str(ROOT_DIR) not in sys.path:
-    sys.path.insert(0, str(ROOT_DIR))
+sys.path[:0] = [str(ROOT_DIR), str(ROOT_DIR.parents[1])]
 
 from data.config import config
 from data.evidence import SearchCreditsExhaustedError

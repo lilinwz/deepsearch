@@ -6,17 +6,6 @@ import os
 import re
 from pathlib import Path
 
-try:
-    from dotenv import load_dotenv
-except ImportError:  # Queue workers do not otherwise require python-dotenv.
-
-    def load_dotenv(*args, **kwargs):
-        return False
-
-
-ROOT_DIR = Path(__file__).resolve().parents[1]
-load_dotenv(ROOT_DIR / ".env")
-
 
 def _as_bool(name: str, default: bool) -> bool:
     value = os.getenv(name)

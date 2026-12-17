@@ -40,6 +40,13 @@ dependencies = [
 ]
 
 [project.optional-dependencies]
+mmseeker = [
+    "playwright==1.58.0",
+    "Pillow==12.1.1",
+    "openai>=2,<3",
+    "python-dotenv>=1.2.1",
+    "requests>=2.32.3,<3",
+]
 # MCP server 客户端依赖。mcp 经核心依赖 openjiuwen==0.1.17 传递引入
 # (openjiuwen 直接要求 mcp>=1.26.0，其 fastmcp 依赖限制 mcp<2.0)，
 # 正常 uv sync 即已安装；此 extra 仅作显式声明，装不装效果一致。

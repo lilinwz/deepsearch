@@ -3,7 +3,7 @@
 import json
 import re
 
-from mmseeker.config import config
+from .config import config
 
 
 class ActionValidationError(ValueError):

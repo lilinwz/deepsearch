@@ -19,15 +19,15 @@
 
 This subproject includes:
 
-- `mmseeker/` & `run.py`: The MMSeeker inference pipeline for single-query multimodal web question answering.
+- [Core algorithm](../../openjiuwen_deepsearch/algorithm/mmseeker/) and [run.py](run.py): The MMSeeker inference pipeline for single-query multimodal web question answering.
 - `data/`: The evidence-grounded multimodal query synthesis pipeline (`data/run.py`, with a sample input in `data/example.jsonl`).
 
 ## Installation
 
-MMSeeker is an independently installable paper project in the openJiuwen
-Search repository, alongside `deepsearch/` and `codesearch/`. Run the commands
-below from this subproject directory (`cd mmseeker` from the repository root).
-It does not require installing the sibling projects.
+From the repository root, run `cd deepsearch/examples/mmseeker`.
+Keep the full checkout: both example scripts import the same algorithm as
+the DeepSearch SDK. This standalone path does not require AgentCore or the SDK
+dependencies. Use a separate environment for the SDK instructions below.
 
 - Linux
 - Python 3.10 or newer (Python 3.11 recommended)
@@ -38,7 +38,7 @@ It does not require installing the sibling projects.
 conda create -n mmseeker python=3.11 -y
 conda activate mmseeker
 python -m pip install --upgrade pip
-pip install -e .
+python -m pip install -r requirements.txt
 
 python -m playwright install chromium
 
@@ -101,20 +101,49 @@ Choose a separate output file: the command overwrites it on each run.
 python data/run.py --input data/example.jsonl --output data/output/generated_queries.jsonl
 ```
 
-## Development and Design
+## DeepSearch SDK and CLI
 
-Install development tools and check Python style from this directory:
+For integrated use, start in the **DeepSearch project directory** (run
+`cd ../..` from this example) with Python 3.11–3.13 in a fresh environment.
+Configure `examples/mmseeker/.env` as above. The CLI reads this file; exported
+environment variables take precedence.
 
 ```bash
-pip install -e '.[dev]'
-ruff check .
-ruff format --check .
-python -m unittest discover -s tests -v
+python -m pip install -e '.[mmseeker]'
+python -m playwright install chromium
+python main.py --search_mode mmseeker --query "Which building is shown?" --image /path/to/image.jpg
 ```
 
-Ruff targets 79 characters when formatting Python. The lint configuration
-checks a subset of [PEP 8](https://pep8.org/) and does not enforce line length
-(`E501`). See the design notes for exceptions in the CLI and paper prompts.
+For direct SDK use, export the model and search variables before importing
+the algorithm. The SDK does not read the example file automatically.
+
+```python
+import asyncio
+import json
+from uuid import uuid4
+
+from openjiuwen_deepsearch.framework.openjiuwen.agent.agent_factory import AgentFactory
+
+
+async def main():
+    config = {"search_mode": "mmseeker"}
+    agent = AgentFactory().create_agent(config)
+    async for chunk in agent.run("Who designed the Louvre Pyramid?", str(uuid4()), config):
+        print(json.loads(chunk)["prediction"])
+
+
+asyncio.run(main())
+```
+
+Pass `images=["a.jpg", "b.jpg"]` to `agent.run` for trusted local images.
+Each call returns one final result. Report generation, interactive feedback
+and server-side uploads are outside this mode.
+
+## Development and Design
+
+From the DeepSearch project directory, run the offline paper tests with
+`python -m unittest discover -s tests/mmseeker -p test_runtime_safety.py`.
+With SDK and test dependencies installed, run `python -m pytest tests/mmseeker`.
 
 See [design and security notes](docs/design-and-security.md) for module
 boundaries, external connections, image publication, runtime data, and current
@@ -124,7 +153,7 @@ explicitly enabled; use only material you are authorized to share.
 
 ## License
 
-This subproject uses the repository's [Apache License 2.0](LICENSE).
+This subproject uses the repository's [Apache License 2.0](../../LICENSE).
 
 ## Contact
 

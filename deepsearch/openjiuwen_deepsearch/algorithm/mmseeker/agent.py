@@ -5,15 +5,15 @@ from __future__ import annotations
 import json
 from copy import deepcopy
 
-from mmseeker.config import config
-from mmseeker.parsers import ActionParser
-from mmseeker.prompts import (
+from .config import config
+from .parsers import ActionParser
+from .prompts import (
     BASE_SYSTEM_PROMPT,
     FORCED_FINISH_PROMPT,
     NEXT_PAGE_PROMPT,
     SYSTEM_PROMPT,
 )
-from mmseeker.utils.llm import LLMClient
+from .utils.llm import LLMClient
 
 
 class BaseAgent:

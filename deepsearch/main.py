@@ -216,6 +216,12 @@ def _missing_research_web_args(args: argparse.Namespace) -> list[str]:
 
 def _validate_args(parser: argparse.ArgumentParser, args: argparse.Namespace) -> None:
     """根据 mode / search_mode 执行条件化参数校验。"""
+    if args.search_mode == "mmseeker":
+        if args.mode != "query" or not args.query or not " ".join(args.query).strip() or args.report_template:
+            parser.error("MMSeeker requires --mode query and --query without a report template")
+        return
+    if getattr(args, "image", None):
+        parser.error("--image requires --search_mode mmseeker")
     missing_llm_args = _missing_required_args(
         args,
         ["llm_model_name", "llm_model_type", "llm_base_url", "llm_api_key"],
@@ -334,6 +340,16 @@ def _build_mcp_servers_config(args: argparse.Namespace) -> list[dict]:
     ]
 
 
+async def _run_mmseeker(query: str, images: list[str] | None) -> None:
+    from dotenv import load_dotenv
+
+    load_dotenv(Path(__file__).resolve().parent / "examples" / "mmseeker" / ".env")
+    config = {"search_mode": "mmseeker"}
+    agent = AgentFactory().create_agent(config)
+    async for chunk in agent.run(query, str(uuid.uuid4()), config, images=images):
+        print(json.loads(chunk)["prediction"])
+
+
 def main(
     argv: list[str] | None = None,
     telemetry: RunTelemetryConfig | None = None,
@@ -345,7 +361,7 @@ def main(
     """
     with run_telemetry_session(telemetry):
         parser = argparse.ArgumentParser(description="Run deepsearch workflow")
-        parser.add_argument("--query", nargs="*", default=["AI手机研究报告"], help="The query to process")
+        parser.add_argument("--query", nargs="*", default=None, help="The query to process")
         parser.add_argument(
             "--mode",
             choices=["query", "template", "all"],
@@ -354,11 +370,12 @@ def main(
         )
         parser.add_argument(
             "--search_mode",
-            choices=["research", "search", "react"],
+            choices=["research", "search", "react", "mmseeker"],
             default="research",
-            help="research: Deepresearch. search: DeepSearch graph. react: simple ReAct + same tools as search.",
+            help="research: report. search: DeepSearch graph. react: simple ReAct. mmseeker: multimodal search.",
         )
 
+        parser.add_argument("--image", action="append", help="Local MMSeeker image; repeat for multiple images")
         llm_group = parser.add_argument_group("LLM", "llm 配置参数")
         llm_group.add_argument("--llm_model_name", type=str, default="", help="llm 模型名称")
         llm_group.add_argument(
@@ -502,9 +519,14 @@ def main(
         parser.add_argument("--tool_ssl_cert", type=str, default="", help="Tool SSL 证书")
 
         args = parser.parse_args(argv) if argv is not None else parser.parse_args()
+        if args.query is None and args.search_mode != "mmseeker":
+            args.query = ["AI手机研究报告"]
         _validate_args(parser, args)
         query_list = args.query if isinstance(args.query, list) else [args.query]
         joined_query = " ".join(query_list)
+        if args.search_mode == "mmseeker":
+            asyncio.run(_run_mmseeker(joined_query, args.image))
+            return 0
 
         os.environ["LLM_SSL_VERIFY"] = "true" if args.llm_ssl_verify else "false"
         os.environ["LLM_SSL_CERT"] = args.llm_ssl_cert

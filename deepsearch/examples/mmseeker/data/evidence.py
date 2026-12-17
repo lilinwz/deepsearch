@@ -71,12 +71,16 @@ class GroundedEvidenceTools:
         self.generator = generator
         self.settings = settings
         if search_engine is None:
-            from mmseeker.tools.search import SearchEngine
+            from openjiuwen_deepsearch.algorithm.mmseeker.tools.search import (
+                SearchEngine,
+            )
 
             search_engine = SearchEngine()
         self.search_engine = search_engine
         if browser_factory is None:
-            from mmseeker.tools.browser import BrowserRenderer
+            from openjiuwen_deepsearch.algorithm.mmseeker.tools.browser import (
+                BrowserRenderer,
+            )
 
             def browser_factory():
                 return BrowserRenderer(
@@ -480,7 +484,9 @@ class GroundedEvidenceTools:
             bbox = _valid_bbox(region_selection.get("bbox"))
             if bbox is None:
                 raise ValueError("web visual selection requires a bbox")
-            from mmseeker.tools.browser import create_crop
+            from openjiuwen_deepsearch.algorithm.mmseeker.tools.browser import (
+                create_crop,
+            )
 
             crop = create_crop(
                 str(tile_paths[tile_index]), f"tile_{tile_index}", bbox

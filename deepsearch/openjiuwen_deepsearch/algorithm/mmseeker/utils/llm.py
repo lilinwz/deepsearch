@@ -6,7 +6,7 @@ import base64
 import mimetypes
 import time
 
-from mmseeker.config import config
+from ..config import config
 
 
 class LLMClient:

@@ -438,9 +438,9 @@ class AgentConfig(BaseModel):
     local_search_engine_config: LocalSearchEngineConfig = Field(default_factory=LocalSearchEngineConfig)
     custom_web_search_config: CustomWebSearchConfig = Field(default_factory=CustomWebSearchConfig)
     custom_local_search_config: CustomLocalSearchConfig = Field(default_factory=CustomLocalSearchConfig)
-    search_mode: Literal["research", "search", "react"] = Field(
+    search_mode: Literal["research", "search", "react", "mmseeker"] = Field(
         default="research",
-        description="research: 研究报告; search: DeepSearch 图; react: 简单 ReAct + 与 search 相同的工具",
+        description="research: 研究报告; search: DeepSearch 图; react: 简单 ReAct + 与 search 相同的工具; mmseeker: 多模态搜索",
     )
     enable_question_router: bool = Field(
         default=False,

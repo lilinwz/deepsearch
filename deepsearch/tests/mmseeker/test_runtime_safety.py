@@ -9,13 +9,13 @@ import unittest
 from pathlib import Path
 from unittest.mock import Mock, patch
 
-from mmseeker.agent import Agent
-from mmseeker.config import config
-from mmseeker.pipeline import MMSeeker
-from mmseeker.tools.search import SearchEngine
-from mmseeker.utils.llm import LLMClient
+from openjiuwen_deepsearch.algorithm.mmseeker.agent import Agent
+from openjiuwen_deepsearch.algorithm.mmseeker.config import config
+from openjiuwen_deepsearch.algorithm.mmseeker.pipeline import MMSeeker
+from openjiuwen_deepsearch.algorithm.mmseeker.tools.search import SearchEngine
+from openjiuwen_deepsearch.algorithm.mmseeker.utils.llm import LLMClient
 
-ROOT = Path(__file__).resolve().parents[1]
+ROOT = Path(__file__).resolve().parents[2] / "examples" / "mmseeker"
 
 
 class RuntimeSafetyTests(unittest.TestCase):

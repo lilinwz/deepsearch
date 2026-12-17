@@ -7,25 +7,25 @@ import json
 import time
 from copy import deepcopy
 
-from mmseeker.agent import Agent
-from mmseeker.config import config
-from mmseeker.evidence.corpus import LocalEvidenceCorpus
-from mmseeker.evidence.extractors import (
+from .agent import Agent
+from .config import config
+from .evidence.corpus import LocalEvidenceCorpus
+from .evidence.extractors import (
     TextEvidenceExtractor,
     VisualEvidenceExtractor,
     split_clean_text,
 )
-from mmseeker.prompts import SYSTEM_PROMPT
-from mmseeker.runtime import BasePipeline
-from mmseeker.tools.browser import (
+from .prompts import SYSTEM_PROMPT
+from .runtime import BasePipeline
+from .tools.browser import (
     BrowserError,
     BrowserRenderer,
     create_crop,
     prepare_user_images,
 )
-from mmseeker.tools.search import SearchEngine
-from mmseeker.utils.llm import LLMClient
-from mmseeker.utils.trajectory import TrajectoryRecorder
+from .tools.search import SearchEngine
+from .utils.llm import LLMClient
+from .utils.trajectory import TrajectoryRecorder
 
 BASE_ACTIONS = (
     "SEARCH",

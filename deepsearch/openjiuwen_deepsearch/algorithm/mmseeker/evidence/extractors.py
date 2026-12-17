@@ -5,12 +5,12 @@ from __future__ import annotations
 import json
 import re
 
-from mmseeker.config import config
-from mmseeker.prompts import (
+from ..config import config
+from ..prompts import (
     TEXT_EXTRACTOR_PROMPT,
     VISUAL_EXTRACTOR_PROMPT,
 )
-from mmseeker.utils.llm import LLMClient
+from ..utils.llm import LLMClient
 
 
 def _one_json_object(raw):

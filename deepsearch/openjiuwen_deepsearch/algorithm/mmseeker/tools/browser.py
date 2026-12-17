@@ -13,7 +13,7 @@ from datetime import datetime, timezone
 
 from PIL import Image, ImageChops
 
-from mmseeker.config import config
+from ..config import config
 
 
 class BrowserError(RuntimeError):

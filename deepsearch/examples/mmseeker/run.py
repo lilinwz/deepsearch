@@ -4,8 +4,14 @@
 from __future__ import annotations
 
 import argparse
+import sys
+from pathlib import Path
 
-from mmseeker.pipeline import build_system
+from dotenv import load_dotenv
+
+HERE = Path(__file__).resolve().parent
+sys.path.insert(0, str(HERE.parents[1]))
+load_dotenv(HERE / ".env")
 
 
 def parse_args() -> argparse.Namespace:
@@ -21,6 +27,8 @@ def parse_args() -> argparse.Namespace:
 
 
 def main() -> None:
+    from openjiuwen_deepsearch.algorithm.mmseeker import build_system
+
     args = parse_args()
     answer = build_system().run(
         args.query,

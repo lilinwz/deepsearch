@@ -19,6 +19,7 @@ from openjiuwen_deepsearch.framework.openjiuwen.agent.workflow import (
     DeepSearchAgent,
     SimpleReactSearchAgent,
 )
+from openjiuwen_deepsearch.framework.openjiuwen.agent.mmseeker_agent import MMSeekerAgent
 from openjiuwen_deepsearch.utils.validation_utils.field_validation import validate_agent_required_field
 from openjiuwen_deepsearch.utils.log_utils.log_manager import LogManager
 
@@ -62,6 +63,7 @@ class AgentFactory:
             ExecutionMethod.HYBRID.value: DeepresearchIntentHybridAgent,
             SearchMode.SEARCH.value: DeepSearchAgent,
             SearchMode.REACT.value: SimpleReactSearchAgent,
+            SearchMode.MMSEEKER.value: MMSeekerAgent,
         }
 
     def create_agent(
@@ -72,6 +74,7 @@ class AgentFactory:
         | DeepresearchIntentHybridAgent
         | DeepSearchAgent
         | SimpleReactSearchAgent
+        | MMSeekerAgent
     ):
         """
         Create an agent based on the provided configuration.
@@ -81,7 +84,9 @@ class AgentFactory:
         Returns:
             An instance of the appropriate agent class.
         """
-        validate_agent_required_field(agent_config)
+        # The paper pipeline uses environment credentials, not research providers.
+        if not isinstance(agent_config, dict) or agent_config.get("search_mode") != SearchMode.MMSEEKER.value:
+            validate_agent_required_field(agent_config)
         try:
             candidate_config = AgentConfig.model_validate(agent_config)
             agent_config = candidate_config.model_dump()

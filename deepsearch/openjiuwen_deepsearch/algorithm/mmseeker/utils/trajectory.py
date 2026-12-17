@@ -5,7 +5,7 @@ import os
 import uuid
 from datetime import datetime, timezone
 
-from mmseeker.config import config
+from ..config import config
 
 
 def _private_file(path, flags):

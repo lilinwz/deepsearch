@@ -46,7 +46,7 @@ class StructuredGenerator:
     ):
         self.settings = settings
         if llm_client is None:
-            from mmseeker.utils.llm import LLMClient
+            from openjiuwen_deepsearch.algorithm.mmseeker.utils.llm import LLMClient
 
             llm_client = LLMClient(model_name=settings.generator_model)
         self.llm = llm_client

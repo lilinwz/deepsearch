@@ -8,8 +8,8 @@ from urllib.parse import urlparse
 
 import requests
 
-from mmseeker.config import config
-from mmseeker.utils.publish import ImagePublicationError, build_crop_publisher
+from ..config import config
+from ..utils.publish import ImagePublicationError, build_crop_publisher
 
 _AUTO_PUBLISHER = object()
 _SERPER_KEY_LOCK = threading.Lock()

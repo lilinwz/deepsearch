@@ -94,6 +94,8 @@ More navigation: [Documentation hub](./docs/README.md).
 
 # 🚀 Quick start
 
+[MMSeeker: multimodal search, model weights and standalone example](./examples/mmseeker/README.md)
+
 👉 For a full demo video, download the [complete video](https://openjiuwen-ci.obs.cn-north-4.myhuaweicloud.com/deepsearch/readme/9e6e857a424167500d4b4277485ea9b1_raw.mp4).
 
 **_Note:_**

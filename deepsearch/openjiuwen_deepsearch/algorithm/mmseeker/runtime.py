@@ -8,16 +8,16 @@ import time
 from copy import deepcopy
 from urllib.parse import urlparse
 
-from mmseeker.config import config
-from mmseeker.prompts import SYSTEM_PROMPT
-from mmseeker.tools.browser import (
+from .config import config
+from .prompts import SYSTEM_PROMPT
+from .tools.browser import (
     BrowserError,
     BrowserRenderer,
     create_crop,
     prepare_user_images,
 )
-from mmseeker.utils.diagnostics import DUPLICATE_ACTION_CODES
-from mmseeker.utils.trajectory import TrajectoryRecorder
+from .utils.diagnostics import DUPLICATE_ACTION_CODES
+from .utils.trajectory import TrajectoryRecorder
 
 
 class FatalSerperError(RuntimeError):

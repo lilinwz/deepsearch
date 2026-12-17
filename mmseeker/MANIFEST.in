@@ -1,8 +1,0 @@
-include README.md
-include LICENSE
-include requirements.txt
-include .env.example
-include run.py
-include assets/main.jpg
-include data/example.jsonl
-recursive-include docs *.md
