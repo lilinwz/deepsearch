@@ -24,64 +24,73 @@ This subproject includes:
 
 ## Installation
 
-Standalone inference and data generation do not require installing openJiuwen
-AgentCore or the DeepSearch SDK. A full checkout works, or keep just these
-two directories in their original relative locations:
+Choose **one** of the following options. Both use the same MMSeeker algorithm.
+The commands assume Linux and start at the repository root.
 
-- `deepsearch/examples/mmseeker/` (this example, including the data scripts)
-- `deepsearch/openjiuwen_deepsearch/algorithm/mmseeker/` (shared algorithm)
+### Option 1: Standalone
 
-From the repository root, run `cd deepsearch/examples/mmseeker`. Copying only
-the example directory will leave the algorithm missing. Use a separate
-environment for the optional SDK instructions below.
+Use this option for inference and query synthesis without installing
+openJiuwen AgentCore or the DeepSearch SDK. It requires Python 3.10 or newer.
 
-- Linux
-- Python 3.10 or newer (Python 3.11 recommended)
-- An OpenAI-compatible multimodal model endpoint
-- A Serper API key
+If you download only part of the repository, keep both
+`deepsearch/examples/mmseeker/` and `deepsearch/openjiuwen_deepsearch/algorithm/mmseeker/`
+in their original relative locations.
 
 ```bash
+cd deepsearch/examples/mmseeker
 conda create -n mmseeker python=3.11 -y
 conda activate mmseeker
-python -m pip install --upgrade pip
 python -m pip install -r requirements.txt
+```
 
+### Option 2: DeepSearch SDK and CLI
+
+Use this option to run MMSeeker through the DeepSearch CLI or call it from
+Python using `AgentFactory`. The SDK requires Python 3.11–3.13.
+
+```bash
+cd deepsearch
+conda create -n deepsearch-mmseeker python=3.11 -y
+conda activate deepsearch-mmseeker
+python -m pip install -e '.[mmseeker]'
+cd examples/mmseeker
+```
+
+### Shared configuration
+
+Both options leave you in `deepsearch/examples/mmseeker/`. Install Chromium
+for webpage rendering and create a local configuration file:
+
+```bash
 python -m playwright install chromium
-
 umask 077
-cp .env.example .env
+cp -n .env.example .env
 chmod 600 .env
 ```
 
 On systems using `yum`, install `mesa-libgbm` if Chromium cannot find `libgbm.so.1`.
 
-### Model and credentials
+Configure an OpenAI-compatible multimodal endpoint and web search in `.env`.
+Exported environment variables take precedence.
 
-Serve [bmbgsj/MMSeeker](https://huggingface.co/bmbgsj/MMSeeker) through an
-OpenAI-compatible multimodal endpoint. Both commands below use the same `.env`:
+| Variable | Value |
+| --- | --- |
+| `OPENAI_BASE_URL` | Inference API base URL, e.g. `http://127.0.0.1:8000/v1` locally. Use HTTPS for remote servers. |
+| `MODEL_NAME` | Model ID advertised by your inference server. |
+| `OPENAI_API_KEY` | API key for the inference endpoint. |
+| `SERPER_API_KEY` | Serper API key for web and image search. |
 
-- Set `OPENAI_BASE_URL` to the inference API base URL, such as
-  `http://127.0.0.1:8000/v1` for a local server. Use HTTPS for remote servers.
-- Set `MODEL_NAME` to the ID exposed by your server. The example assumes
-  `bmbgsj/MMSeeker`; replace it if your server uses an alias.
-- Set `OPENAI_API_KEY` and `SERPER_API_KEY` for your providers.
-
-Inference saves questions, model inputs and outputs, and image references in
-local trajectories by default. Set `SAVE_TRAJECTORY=false` in `.env` to skip
-trajectory files. Image and search caches are still used. Use a private
-`CACHE_DIR` and run `umask 077` in each new
-shell before generating data. See [runtime data](docs/design-and-security.md#credentials-and-runtime-data)
-for cleanup instructions. To enable reverse image search (`VISUAL_SEARCH`),
-configure a crop host in `.env` only if you can share the images publicly.
+Reverse image search (`VISUAL_SEARCH`) also requires a public crop host.
+Enable it only for images you can share publicly.
 
 ## Quick Start
 
-### Inference
+### Standalone inference
 
-Run a text-only query:
+From `deepsearch/examples/mmseeker/`, try a text-only query:
 
 ```bash
-python run.py "Who designed the building shown in the article?"
+python run.py "Who designed the Louvre Pyramid?"
 ```
 
 Run a query with one image:
@@ -107,18 +116,17 @@ Choose a separate output file: the command overwrites it on each run.
 python data/run.py --input data/example.jsonl --output data/output/generated_queries.jsonl
 ```
 
-## DeepSearch SDK and CLI
+### DeepSearch CLI and SDK
 
-For integrated use, start in the **DeepSearch project directory** (run
-`cd ../..` from this example) with Python 3.11–3.13 in a fresh environment.
-Configure `examples/mmseeker/.env` as above. The CLI reads this file; exported
-environment variables take precedence.
+With Option 2, run the following from `deepsearch/examples/mmseeker/`.
+The CLI reads the same `.env` file as the standalone scripts.
 
 ```bash
-python -m pip install -e '.[mmseeker]'
-python -m playwright install chromium
-python main.py --search_mode mmseeker --query "Which building is shown?" --image /path/to/image.jpg
+cd ../..
+python main.py --search_mode mmseeker --query "Who designed the Louvre Pyramid?"
 ```
+
+For image questions, add `--image /path/to/image.jpg` once per image.
 
 For direct SDK use, export the model and search variables before importing
 the algorithm. The SDK does not read the example file automatically.
@@ -150,6 +158,11 @@ and server-side uploads are outside this mode.
 From the DeepSearch project directory, run the offline paper tests with
 `python -m unittest discover -s tests/mmseeker -p test_runtime_safety.py`.
 With SDK and test dependencies installed, run `python -m pytest tests/mmseeker`.
+
+By default, local trajectories include questions, model inputs and outputs,
+and image references. Set `SAVE_TRAJECTORY=false` to skip trajectory files.
+Image and search caches remain active. Use a private `CACHE_DIR` and run
+`umask 077` in each new shell before generating data.
 
 See [design and security notes](docs/design-and-security.md) for module
 boundaries, external connections, image publication, runtime data, and current
