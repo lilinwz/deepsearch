@@ -85,8 +85,6 @@ docker compose -f docker-compose.distributed.yml up -d --scale deepsearch=3  # �
 
 # 🚀 快速上手
 
-[MMSeeker 多模态搜索：模型权重、独立运行与数据构造](./examples/mmseeker/README.md)
-
 👉 如需完整清晰的演示视频，可点击下载[完整视频](https://openjiuwen-ci.obs.cn-north-4.myhuaweicloud.com/deepsearch/readme/9e6e857a424167500d4b4277485ea9b1_raw.mp4)。
 
 **_注意：_**
